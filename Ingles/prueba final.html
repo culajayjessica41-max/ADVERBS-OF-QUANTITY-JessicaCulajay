@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="8.css">
+</head>
+<body>
+
+    <div class="main-canvas">
+        <div class="header-container">
+            <h1 class="main-title">ADVERBS OF QUANTITY</h1>
+            <div class="title-underline"></div>
+        </div>
+
+        <!-- Sección Superior con Tarjetas Flotantes -->
+        <div class="top-section">
+            <div class="floating-card card-pink" onclick="openModal('too_much')">
+                <div class="top-circle"><span>01</span></div>
+                <div class="card-content">
+                    <h2 class="en-title">TOO MUCH</h2>
+                    <p class="es-subtitle">DEMASIADO</p>
+                    <button class="styled-btn">Ver Desglose</button>
+                </div>
+            </div>
+
+            <div class="floating-card card-green" onclick="openModal('too_many')">
+                <div class="top-circle"><span>02</span></div>
+                <div class="card-content">
+                    <h2 class="en-title">TOO MANY</h2>
+                    <p class="es-subtitle">DEMASIADOS</p>
+                    <button class="styled-btn">Ver Desglose</button>
+                </div>
+            </div>
+
+            <div class="floating-card card-dark-pink" onclick="openModal('enough')">
+                <div class="top-circle"><span>03</span></div>
+                <div class="card-content">
+                    <h2 class="en-title">ENOUGH</h2>
+                    <p class="es-subtitle">SUFICIENTE</p>
+                    <button class="styled-btn">Ver Estructuras</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cuadrícula de 12 Adverbios (Pantone Style) -->
+        <div class="pantone-grid" id="pantone-container"></div>
+    </div>
+
+    <!-- Modal Dinámico -->
+    <div id="grammarModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalData"></div>
+        </div>
+    </div>
+
+    <script>
+        const info = {
+            // Datos para las tarjetas principales
+            too_much: { title: "TOO MUCH", subtitle: "DEMASIADO", color: "#FADADD", def: "Cantidad excesiva de algo que no se puede contar.", use: "Sustantivos incontables.", ex: "Too much sugar." },
+            too_many: { title: "TOO MANY", subtitle: "DEMASIADOS", color: "#C1E1C1", def: "Cantidad excesiva de algo que sí se puede contar.", use: "Sustantivos contables.", ex: "Too many cars." },
+            
+            // ENOUGH con Definición y Estructuras (Imágenes 3, 4 y 5)
+            enough: { 
+                title: "ENOUGH / NOT ENOUGH", 
+                subtitle: "SUFICIENTE", 
+                color: "#F8C8DC", 
+                isSpecial: true,
+                def: "Indica que la cantidad es la correcta o necesaria.", //
+                use: "Se coloca antes de sustantivos o después de adjetivos." //
+            },
+
+            // Los 12 Adverbios de la Cuadrícula (Imagen 2 y 6)
+            quite: { title: "QUITE", subtitle: "BASTANTE", color: "#C95D67", def: "Un nivel medio; ni mucho, ni poco.", use: "Se usa antes de una palabra descriptiva para decir que algo es 'regular' o 'aceptable'.", ex: "Quite difficult." },
+            much: { title: "MUCH", subtitle: "MUCHO", color: "#D1E8E2", def: "Gran cantidad de algo incontable.", use: "Oraciones negativas e interrogativas.", ex: "Much water." },
+            very: { title: "VERY", subtitle: "MUY", color: "#C1E1C1", def: "Mucha fuerza o intensidad.", use: "Se coloca antes de una palabra descriptiva para decir que esa característica es intensa.", ex: "Very smart." },
+            more: { title: "MORE", subtitle: "MÁS", color: "#B0E0E6", def: "Cantidad superior a la actual.", use: "Comparaciones o peticiones.", ex: "More water please." },
+            less: { title: "LESS", subtitle: "MENOS", color: "#FDFD96", def: "Cantidad menor (incontable).", use: "Sustantivos incontables.", ex: "Less money." },
+            little_bit: { title: "A LITTLE BIT", subtitle: "UN POCO", color: "#FFD1DC", def: "Un poquito", use: "Se usa para pedir o señalar una cantidad pequeña de algo.", ex: "A little bit tired." },
+            nothing: { title: "NOTHING", subtitle: "NADA", color: "#C1E1C1", def: "Cero cosas, vacio.", use: "Se usa paa negar que existe algo en un lugar o situación.", ex: "Nothing to say." },
+            little: { title: "LITTLE", subtitle: "ESCASO", color: "#B0E0E6", def: "Casi nada.", use: "Sustantivos incontables.", ex: "Little time left." },
+            something: { title: "SOMETHING", subtitle: "ALGO", color: "#FDFD96", def: "Cosa no especificada.", use: "Se usa cuando sabes que hay algo, pero no eres específico.", ex: "Something is wrong." },
+            barely: { title: "BARELY", subtitle: "APENAS", color: "#C95D67", def: "Casi nada o por muy poco.", use: "Se usa para decir que una acción o estado casi no llega a ocurrir.", ex: "Barely awake." },
+            everything: { title: "EVERYTHING", subtitle: "TODO", color: "#C1E1C1", def: "Todas  las cosas de un grupo o lugar.", use: "Se usa para hablar del total, sin dejar nada fuera.", ex: "Everything is okay." },
+            many: { title: "MANY", subtitle: "MUCHOS", color: "#B0E0E6", def: "Gran cantidad de cosas contables.", use: "Sustantivos contables en plural.", ex: "Many people." }
+        };
+
+        function renderPantoneCards() {
+            const container = document.getElementById('pantone-container');
+            // Lista de los 12 adverbios para la parte inferior
+            const keys = ['quite', 'much', 'very', 'more', 'less', 'little_bit', 'nothing', 'little', 'something', 'barely', 'everything', 'many'];
+            
+            let htmlContent = '';
+            keys.forEach(key => {
+                const data = info[key];
+                htmlContent += `
+                    <div class="pantone-card">
+                        <div class="pantone-color-bar" style="background-color: ${data.color}"></div>
+                        <div class="pantone-info">
+                            <strong class="card-label"></strong>
+                            <p class="card-en-name">${data.title}</p>
+                            <span class="card-es-name">${data.subtitle}</span>
+                            <button class="action-btn" onclick="openModal('${key}')">Ver más</button>
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = htmlContent;
+        }
+
+        function openModal(key) {
+            const data = info[key];
+            const displayArea = document.getElementById('modalData');
+            
+            if(data.isSpecial) {
+                displayArea.innerHTML = `
+                    <h1 style="border-bottom: 4px solid ${data.color}">${data.title}</h1>
+                    <p><strong>Definición:</strong> ${data.def}</p>
+                    <p><strong>Uso:</strong> ${data.use}</p>
+                    
+                    <div class="grammar-block green-theme">
+                        <h3>ENOUGH (Suficiente)</h3>
+                        <table>
+                            <tr><td>Adjective + <b>Enough</b></td><td>"Are you <b>old enough</b>?"</td></tr>
+                            <tr><td>Verb + <b>Enough</b></td><td>"Have done <b>enough</b>"</td></tr>
+                            <tr><td><b>Enough</b> + Noun</td><td>"<b>Enough</b> money"</td></tr>
+                        </table>
+                    </div>
+
+                    <div class="grammar-block red-theme">
+                        <h3>NOT ENOUGH (Insuficiente)</h3>
+                        <table>
+                            <tr><td>Not + Adj + <b>Enough</b></td><td>"Isn't <b>strong enough</b>"</td></tr>
+                            <tr><td>Not + Verb + <b>Enough</b></td><td>"Doesn't <b>study enough</b>"</td></tr>
+                            <tr><td>Not + <b>Enough</b> + Noun</td><td>"Not <b>enough time</b>"</td></tr>
+                        </table>
+                    </div>
+                `;
+            } else {
+                displayArea.innerHTML = `
+                    <h1 style="border-bottom: 4px solid ${data.color}">${data.title}</h1>
+                    <p><strong>Definición:</strong> ${data.def}</p>
+                    <p><strong>Uso:</strong> ${data.use}</p>
+                    <div class="example-box"><em>Ejemplo: "${data.ex}"</em></div>
+                `;
+            }
+            document.getElementById('grammarModal').style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById('grammarModal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('grammarModal');
+            if (event.target == modal) closeModal();
+        };
+
+        document.addEventListener('DOMContentLoaded', renderPantoneCards);
+    </script>
+</body>
+</html>
